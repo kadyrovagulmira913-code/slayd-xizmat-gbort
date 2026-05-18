@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slayd Yasash Xizmati | @gbort1</title>
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --card-premium: #161b22;
+            --card-standart: #161b22;
+            --accent-premium: #ffd700;
+            --accent-standart: #0070f3;
+            --text-light: #f0f6fc;
+            --text-gray: #8b949e;
+            --border-color: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--accent-premium), var(--accent-standart));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        header a {
+            color: #58a6ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        /* Pricing Cards Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: var(--card-standart);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card.premium-card {
+            border-color: var(--accent-premium);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+        }
+
+        .card.standart-card {
+            border-color: var(--accent-standart);
+            box-shadow: 0 0 15px rgba(0, 112, 243, 0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .premium-badge {
+            background-color: var(--accent-premium);
+            color: #000;
+        }
+
+        .standart-badge {
+            background-color: var(--accent-standart);
+            color: #fff;
+        }
+
+        .card-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .premium-card h2 { color: var(--accent-premium); }
+        .standart-card h2 { color: var(--accent-standart); }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .price span {
+            font-size: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .premium-card .features-list li::before { color: var(--accent-premium); }
+        .standart-card .features-list li::before { color: var(--accent-standart); }
+
+        .features-list li.negative::before {
+            content: "✕";
+            color: #da3637;
+        }
+        
+        .features-list li.negative {
+            color: var(--text-gray);
+        }
+
+        /* Order / Calculator Section */
+        .calculator-section {
+            background-color: #161b22;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 50px;
+        }
+
+        .calculator-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        .form-group input, .form-group select {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #58a6ff;
+        }
+
+        .result-box {
+            background-color: rgba(88, 166, 255, 0.1);
+            border: 1px dashed #58a6ff;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .result-box span {
+            color: var(--accent-premium);
+            font-size: 1.4rem;
+        }
+
+        .btn-submit {
+            grid-column: 1 / -1;
+            background: linear-gradient(45deg, #238636, #2ea043);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .calc-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Slayd Yasash Professional Xizmati</h1>
+            <p>Telegram kanalimiz: <a href="https://t.me/gbort1" target="_blank">@gbort1</a></p>
+        </header>
+
+        <!-- Pricing Tiers -->
+        <div class="pricing-grid">
+            
+            <!-- Premium Card -->
+            <div class="card premium-card">
+                <span class="badge premium-badge">Tavsiya etiladi ✨</span>
+                <div class="card-header">
+                    <h2>Premium Tarif</h2>
+                    <div class="price"><span>2 000</span> so'm / 1 varoq</div>
+                </div>
+                <ul class="features-list">
+                    <li>Yuqori sifatli rasmlar (4K formatda)</li>
+                    <li>Professional dizayn ishlovi va animatsiyalar</li>
+                    <li>Ma'lumotlarni tahliliy va vizual yoritish (Grafiklar/Diagrammalar)</li>
+                    <li>Mavzuga to'liq moslashtirilgan eksklyuziv shablonlar</li>
+                    <li>Cheksiz tuzatishlar va qo'llab-quvvatlash</li>
+                </ul>
+            </div>
+
+            <!-- Standart Card -->
+            <div class="card standart-card">
+                <span class="badge standart-badge">Ekonom ⚡</span>
+                <div class="card-header">
+                    <h2>Standart Tarif</h2>
+                    <div class="price"><span>1 000</span> so'm / 1 varoq</div>
+                </div>
+                <ul class="features-list">
+                    <li>Standart rasmlar (720p - 1080p)</li>
+                    <li>Dizaynga oddiy (standart) ishlov berish</li>
+                    <li class="negative">Ma'lumotlarni chuqur vizual yoritib bera olmaslik</li>
+                    <li>Tayyor sodda shablonlardan foydalanish</li>
+                    <li>Cheklangan tahrirlash imkoniyati</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Interactive Calculator & Ordering -->
+        <div class="calculator-section">
+            <h3>Buyurtma narxini hisoblash va yuborish</h3>
+            <div class="calc-form">
+                <div class="form-group">
+                    <label for="tarif">Tarifni tanlang:</label>
+                    <select id="tarif" onchange="calculateTotal()">
+                        <option value="2000">Premium (2 000 so'm)</option>
+                        <option value="1000">Standart (1 000 so'm)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pages">Varoqlar (slaydlar) soni:</label>
+                    <input type="number" id="pages" value="10" min="1" oninput="calculateTotal()">
+                </div>
+
+                <div class="form-group">
+                    <div class="result-box">
+                        Umumiy narx: <span id="total-price">20 000</span> so'm
+                    </div>
+                </div>
+
+                <a href="#" id="tg-link" target="_blank" class="btn-submit">Telegram orqali buyurtma berish 🚀</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 @gbort1 Slayd Xizmati. Barcha huquqlar himoyalangan.</p>
+        </footer>
+    </div>
+
+    <script>
+        function calculateTotal() {
+            const tarifPrice = parseInt(document.getElementById('tarif').value);
+            const pageCount = parseInt(document.getElementById('pages').value) || 0;
+            const total = tarifPrice * pageCount;
+            
+            // Format number with spaces
+            document.getElementById('total-price').innerText = total.toLocaleString('uz-UZ');
+
+            // Update Telegram Order Link dynamically
+            const tarifName = tarifPrice === 2000 ? "Premium" : "Standart";
+            const message = encodeURIComponent(
+                `Assalomu alaykum! Men @gbort1 kanali orqali slayd buyurtma qilmoqchiman.
+
+` +
+                `📋 Tarif: ${tarifName}
+` +
+                `📄 Slaydlar soni: ${pageCount} ta
+` +
+                `💰 Taxminiy narxi: ${total.toLocaleString('uz-UZ')} so'm`
+            );
+            
+            // Setting the button link directly to your bot or personal handler
+            // Change 'username' to your exact personal username or bot username if preferred
+            document.getElementById('tg-link').href = `https://t.me/gbort1?text=${message}`;
+        }
+
+        // Initialize on load
+        calculateTotal();
+    </script>
+</body>
+</html>
